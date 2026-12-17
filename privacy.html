@@ -6,6 +6,12 @@
   <meta name="description" content="Sky Maze Privacy Policy.">
   <title>Privacy Policy — Sky Maze</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    summary { color: #4f3cc9; cursor: pointer; padding: 10px 0; font-weight: 600; }
+    details { border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+    details[open] summary { margin-bottom: 4px; }
+    main a { overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
   <header>
@@ -20,46 +26,64 @@
     <h1>Privacy Policy</h1>
     <p class="muted">Last updated December 16, 2026</p>
 
-    <h2>What Sky Maze stores</h2>
-    <p>Sky Maze saves trips, traveler profiles, Travel Notes, photos, PDFs, and settings on your iPhone. Travel Confirmations on the starter screen is a separate collection. Sky Maze requires no separate account, sells no personal information, and uses no advertising trackers.</p>
+    <p>Sky Maze requires no separate account. We don’t sell personal information or use advertising trackers.</p>
 
-    <h3>iCloud</h3>
-    <p>iCloud is on by default when available. It syncs saved trips and their active or previous status, travelers, completed events, notes, original attachments and filenames, the separate confirmation collection, and older Travel Tools data. Sync uses your Apple Account’s private CloudKit database and available iCloud storage. Sky Maze keeps a local copy for offline use. Unfinished scan drafts, pending imports, Calendar links, device permissions, and caches stay on your device. Railway and RevenueCat do not sync your trip library.</p>
-    <p>To stop syncing on a device, choose <strong>On this iPhone</strong> in Sky Maze Settings. The app downloads available content before switching. Switching leaves your iCloud copy and other devices’ settings in place. Turning sync back on merges changes. Edits and deletions sync when a connection is available. Sky Maze keeps one version when edits conflict and gives deletion priority if an edit conflicts with a deletion. Minimal sync records may remain to keep deleted items from reappearing.</p>
-    <p>Sky Maze pauses sync if your Apple Account changes and can pause if cloud data is removed outside the app. Your local copy stays on your device. Apple’s background notifications help keep the library up to date. You can also check sync status or sync manually in Settings. Apple processes synced content under <a href="https://www.apple.com/legal/privacy/">its privacy policy</a>.</p>
+    <h2>Where your trips are saved</h2>
+    <p>Your iPhone stores trips, traveler details, notes, photos and PDFs for offline use.</p>
+    <p><strong>iCloud sync is on by default</strong> when available. It uses your private storage and syncs edits and deletions across devices.</p>
+    <p>To stop syncing without deleting your iCloud copy, choose <strong>On this iPhone</strong> in Sky Maze Settings.</p>
+    <details>
+      <summary>How iCloud sync works</summary>
+      <p>iCloud includes past trips, original files and filenames, Travel Confirmations and older Travel Tools data. Scan drafts, pending imports and Calendar links stay on your device.</p>
+      <p>Changing Apple Accounts pauses sync. When sync resumes, Sky Maze merges changes. If edits conflict, it keeps one version. Deletions take priority. Sky Maze may keep a record of deleted items to prevent them from reappearing.</p>
+    </details>
 
-    <h2 id="scanning-travel-confirmations">Scanning travel confirmations with OpenAI</h2>
-    <p>When you tap <strong>Read confirmations</strong>, Sky Maze sends prepared images of the files you selected over HTTPS to its server on Railway. The server sends those images to the OpenAI API to read your booking details. Choosing, importing, or saving a file by itself does not start a scan.</p>
-    <p>The scan sends images of PDF pages, with embedded image metadata removed. It excludes the original PDF file and its filename. OpenAI can receive any information visible in the images, including names, contact details, travel dates, locations, booking codes, and other travelers’ information. Review files for sensitive information before scanning and use only files you have permission to submit.</p>
-    <p>When you scan files to update an existing trip, Sky Maze also sends Railway and OpenAI details from the trip’s saved bookings. These can include providers, routes, service numbers, dates, times, property names, addresses, and confirmation codes. This helps match new information to the right booking, even if those details aren’t visible in the new files.</p>
-    <p>Sky Maze lets you review and correct the results before saving. Railway processes scan images and results in memory and keeps them out of the application database and logs. The app may keep temporary files on your iPhone during scanning and review. A fresh launch discards unfinished work without resubmitting it. Interrupted cleanup can leave temporary copies. Processing that has already started may continue after you close the app or cancel a scan.</p>
-    <p>Sky Maze disables response storage in its OpenAI API requests. OpenAI does not use API content to train its models by default. OpenAI may retain abuse-monitoring data for up to 30 days, with exceptions such as legal requirements. Some features may use temporary processing storage. <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a></p>
+    <h2 id="scanning-travel-confirmations">Scanning with OpenAI</h2>
+    <p>When you tap <strong>Read confirmations</strong>, Sky Maze sends images of your selected files through our server on Railway to OpenAI to read your bookings. Saving a file alone doesn’t start a scan.</p>
+    <p>OpenAI can read everything visible, including names and booking codes. Only scan files you have permission to share.</p>
+    <p><strong>Scanning for an existing trip?</strong> Railway and OpenAI also receive saved booking details to match your scan. These may include routes, dates, addresses and confirmation codes that aren’t in the new files.</p>
+    <details>
+      <summary>What happens to scan data</summary>
+      <p>Scans exclude original PDFs, filenames and image metadata. Our server processes images and results in memory without saving them in databases or logs. Processing can continue after cancellation. Temporary copies may remain on your iPhone.</p>
+      <p>We turn off response storage for scans. OpenAI doesn’t use API data for training by default. It may retain abuse monitoring records for up to 30 days, or longer if legally required. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s data controls</a>.</p>
+    </details>
 
-    <h2 id="files-and-sharing">Files, photos, and sharing</h2>
-    <p>Searching saved trip documents uses text recognition on your iPhone. This search doesn’t send the files to Railway or OpenAI.</p>
-    <p>Sky Maze receives the files and photos you select. It does not access your email account or your entire photo library. A file provider such as iCloud Drive may download a file you choose. Sky Maze keeps original PDFs, including any embedded metadata. It requests camera access when you take a Travel Note photo. Note photos are resized with the original metadata removed and are kept with the note.</p>
-    <p>You can share PDFs, text, and photos into Sky Maze from other apps. Pending imports may contain the original metadata and stay on your device if an import fails. Incoming files are copies, and the source app cannot access your trip library.</p>
-    <p>When you share a note, trip, confirmation, or PDF summary, Sky Maze prepares a copy on your device and you choose where it goes. Shared notes contain text and note photos. Trip files can include selected bookings, travelers, notes, and confirmations. A PDF summary can include details, notes, and note photos. Separate confirmations are shared as whole files, so choosing specific travelers does not remove names or details from those files or from notes. The recipient’s copy is independent and the receiving service’s privacy practices apply.</p>
-    <p>When you create a shared trip link, Sky Maze encrypts the selected trip copy on your device and stores it on our Railway backend. The link carries the key needed to open the copy, and anyone with the complete link can open it for 30 days. The preview can show the trip destination and dates, and messaging apps can cache it. Expired shares are removed from active server storage. Copies saved by recipients and server backups may remain.</p>
+    <h2 id="files-and-sharing">Files and sharing</h2>
+    <p>You choose what to import. Sky Maze can’t access your email account. Document searches run on your iPhone.</p>
+    <p>Check files before sharing. Confirmations are sent in full. Selecting one traveler won’t remove other people’s details from notes or files.</p>
+    <p><strong>Anyone with the full trip link can open it for 30 days.</strong> Previews may show your destination and dates. Recipients can keep copies.</p>
+    <details>
+      <summary>How files and trip links are handled</summary>
+      <p>PDFs and pending imports may retain metadata. Sky Maze requests camera access when you take a Travel Note photo. It resizes note photos and removes metadata.</p>
+      <p>Your iPhone encrypts a trip copy and uploads it to Railway. The link contains the key. When it expires, we remove the copy from active storage. Backups and previews may remain.</p>
+    </details>
 
-    <h2>Calendar, reminders, maps, and weather</h2>
-    <p><strong>Calendar.</strong> Add to Calendar requests full Calendar access so Sky Maze can create and update linked events. Events may include dates, routes, locations, and booking details such as confirmation codes. Your notes, note photos, and confirmations stay out of those events. Events use your default writable calendar and may sync through its provider. You can manage them in Calendar.</p>
-    <p><strong>Reminders.</strong> Sky Maze schedules reminders on your iPhone using your saved itinerary. Delivery requires notification permission. You can turn off categories in Sky Maze. Booking details may appear on your Lock Screen depending on your preview settings.</p>
-    <p><strong>Maps.</strong> Location suggestions can send search text and place type through Railway to Google Places, or use Apple Maps where supported. Sky Maze may save your selected Google Place ID with the active trip and removes those IDs when it moves the trip to Previous Trips. In Locations, View map opens Apple Maps with a named point or a search using place details. Other map buttons can open Google Maps and pass a place name, address, airport code, terminal, or place ID. These links exclude traveler names, booking codes, and confirmations. <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://www.google.com/help/terms_maps/">Google Maps terms</a></p>
-    <p><strong>Time zones and weather.</strong> Sky Maze can send a booking address or coordinates to Apple’s geocoding services to find its time zone. It uses booking locations for these lookups without using your iPhone’s GPS location. Successful lookups can remain cached on your device after a trip is deleted. For a purchased trip, Sky Maze can send trip coordinates to Apple Weather before you open the forecast. Weather caches stay on your device. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></p>
+    <h2>Calendar, reminders and locations</h2>
+    <p><strong>Calendar.</strong> Adding or updating events requires full Calendar access. Your calendar provider may sync booking details, including codes. Events exclude notes and files.</p>
+    <p><strong>Reminders.</strong> If you allow notifications, booking details may appear on your Lock Screen.</p>
+    <p><strong>Maps and weather.</strong> Apple and Google may receive booking locations or place searches. Sky Maze doesn’t use GPS for these features.</p>
+    <details>
+      <summary>Location details sent to Apple and Google</summary>
+      <p>Place suggestions use Apple Maps or send your search and place type through Railway to Google Places. Map links may include place names, addresses, airport details or place IDs. Sky Maze removes saved Google place IDs when you end a trip.</p>
+      <p>Apple may receive addresses or coordinates for time zones. For paid trips, Apple Weather may receive coordinates before you open the forecast. Your device may keep lookups after trip deletion.</p>
+      <p><a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a> · <a href="https://policies.google.com/privacy">Google privacy policy</a> · <a href="https://www.google.com/help/terms_maps/">Google Maps terms</a></p>
+    </details>
 
-    <h2>Trip purchases and service records</h2>
-    <p>Apple handles one-time payments for each trip. RevenueCat receives purchase and account identifiers for purchase tracking. It does not receive your trips, notes, or confirmations. Sky Maze sends Apple-signed proof and a transaction ID to Railway to verify your purchase. Railway keeps the transaction ID, a hashed account identifier, a trip identifier, and refund status so you can add to the same trip without paying again. Railway does not store the signed proof or send purchase details to OpenAI. <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a></p>
-    <p>Railway keeps Apple App Attest device verification records and scan request records to secure access and prevent duplicate scans. These can include installation keys, a hashed account identifier, request IDs, and scan status. They exclude uploaded images and extracted results. Error logs can include request IDs. Hosting and network providers may handle IP addresses and request timing. Older test records may include an image fingerprint and an installation identifier.</p>
-    <p>Daily Railway backups cover server records and cannot restore your trip library. Historical flight schedules and cached results may remain in server records or backups from earlier Aviationstack checks. Earlier results may also appear in saved trips or exports. <a href="https://www.ideracorp.com/legal/privacypolicy">Aviationstack operator’s privacy policy</a></p>
+    <h2>Payments and service records</h2>
+    <p>Apple handles one-time payments per trip. <a href="https://www.revenuecat.com/privacy">RevenueCat</a> receives account and purchase IDs. It doesn’t receive your trips, notes or files.</p>
+    <p>Our server verifies purchases so you can update a paid trip without paying again.</p>
+    <details>
+      <summary>Service records and website hosting</summary>
+      <p>Railway checks Apple’s signed proof of purchase without storing it. It keeps transaction and trip IDs, a hashed account ID and refund status. OpenAI receives no payment details.</p>
+      <p>To secure access and prevent duplicate scans, Railway keeps device verification records, request IDs and scan status.</p>
+      <p>Logs may include request IDs. Hosts may process IP addresses and request times. Server backups can’t restore your trip library. Older test data may include image fingerprints, installation IDs and <a href="https://www.ideracorp.com/legal/privacypolicy">Aviationstack</a> flight data.</p>
+      <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts this site. We add no analytics or tracking cookies.</p>
+    </details>
 
-    <h2>Deleting data and making a privacy request</h2>
-    <p><strong>End trip</strong> moves the trip and its attachments to Previous Trips. Delete it there to remove it from your trip library. If iCloud sync is on, that deletion syncs to your other devices. Files in the separate starter-screen Travel Confirmations collection are managed independently from copies attached to trips.</p>
-    <p>Uninstalling Sky Maze removes its local app data. Existing iCloud copies, backups, shared files, Calendar events, and provider records may remain after uninstalling the app or deleting a trip. Use Apple’s settings to manage iCloud data and device backups. Providers retain their own records under the policies linked above.</p>
-    <p>Use your iPhone’s Settings to change camera, Calendar, and notification permissions. Depending on where you live, you may have rights to access, correct, delete, or restrict the use of your personal information. Email <a href="mailto:skymaze.support@gmail.com">skymaze.support@gmail.com</a> for a privacy request. We use the information you send to respond or meet legal obligations and may need to verify your request.</p>
-
-    <h2>Website</h2>
-    <p>This website is hosted by GitHub Pages. Sky Maze adds no website analytics or tracking cookies. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
+    <h2>Deleting trips and managing privacy</h2>
+    <p><strong>End trip</strong> archives a trip. Delete it in <strong>Previous Trips</strong>. Manage separate copies in <strong>Travel Confirmations</strong> on the start screen.</p>
+    <p>Deleting the app removes local data. iCloud copies, backups, shared files, Calendar events and provider records may remain. Manage iCloud, backups and permissions in iPhone Settings.</p>
+    <p>Email <a href="mailto:skymaze.support@gmail.com">skymaze.support@gmail.com</a> to request access, corrections, deletion or limits on data use. Rights vary by location. We may verify your request and use your information to respond or meet legal obligations.</p>
   </main>
 
   <footer>© 2026 Sky Maze · <a href="support.html">Support</a></footer>
