@@ -23,25 +23,22 @@
     a:hover { text-decoration: underline; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
     svg { display: block; flex-shrink: 0; }
-    .wrap { width: min(100% - 2 * var(--gutter), 62rem); margin-inline: auto; }
+    .wrap { width: min(100% - 2 * var(--gutter), 46rem); margin-inline: auto; }
     .bar, footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .bar { min-height: 4.75rem; flex-wrap: wrap; row-gap: 0; }
     .bar a, footer a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: inherit; font-weight: 600; text-decoration: none; }
     .bar a:hover, footer a:hover { text-decoration: underline; }
     .brand { white-space: nowrap; font-size: 1.38rem; letter-spacing: -.02em; }
     .brand svg { width: 2.1rem; height: 2.1rem; }
-    .support, footer { font-size: .94rem; }
-    .hero .wrap { padding-block: 2.3rem; border-bottom: 1px solid var(--line); }
+    .bar nav, footer { font-size: .94rem; }
+    .bar nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+    .hero { padding-block: 2.3rem; border-bottom: 1px solid var(--line); }
     h1 { font-size: clamp(2.5rem, 5vw, 3.9rem); letter-spacing: -.019em; line-height: 1.08; }
     .date { margin: .85rem 0 1.3rem; font-size: .94rem; color: var(--muted); }
     .intro { font-size: 1.125rem; line-height: 1.55; max-width: 42rem; }
 
-    .layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; padding-block: 3rem; }
-    .contents { position: sticky; top: 2rem; }
-    .contents h2 { margin-bottom: .85rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .085em; color: var(--muted); }
-    .contents a { display: block; padding-block: .6rem; font-size: .975rem; font-weight: 550; line-height: 1.5; color: var(--muted); text-decoration: none; }
-    .contents a:hover, .contents a:focus-visible { color: var(--accent); text-decoration: underline; }
-    .policy { overflow-wrap: anywhere; }
+    main { overflow-wrap: anywhere; }
+    .policy { padding-block: 2.3rem; }
     .policy section { padding-block: 2rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1.6rem; }
     .policy section:first-child { padding-top: 0; }
     .policy section:last-child { border: none; padding-bottom: 0; }
@@ -54,32 +51,25 @@
     .contact a { font-weight: 600; }
     footer { color: var(--muted); border-top: 1px solid var(--line); padding-block: 1rem; }
     footer .wrap { flex-wrap: wrap; }
-    @media (max-height: 34rem) {
-      .contents { position: static; }
-    }
-    @media (max-width: 54rem) {
-      .hero .wrap { max-width: 44rem; }
-      .layout { display: block; max-width: 44rem; padding-block: 2.2rem; }
-      .contents { display: none; }
-    }
     @media (max-width: 43rem) {
-      .bar { min-height: 4rem; }
+      .bar { min-height: 4rem; column-gap: .75rem; }
+      .bar nav { font-size: .875rem; column-gap: 1rem; }
+      .bar nav a { gap: .25rem; }
       .brand { font-size: 1.2rem; }
       .brand svg { width: 1.85rem; height: 1.85rem; }
-      .hero .wrap { padding-block: 1.35rem 1.6rem; }
-      h1 { font-size: clamp(1.9rem, 8.3vw, 2.65rem); align-self: end; }
-      .date { font-size: .82rem; margin: .6rem 0 0; align-self: start; }
-
+      .hero { padding-block: 1.35rem 1.6rem; }
+      h1 { font-size: clamp(1.9rem, 8.3vw, 2.65rem); }
+      .date { font-size: .82rem; margin: .6rem 0 0; }
       .intro { margin-top: 1rem; font-size: 1rem; }
-      .layout { padding-block: 1.6rem; }
+      .policy { padding-block: 1.6rem; }
       .policy section { padding-block: 1.65rem; }
       .policy h2 { font-size: 1.25rem; gap: .65rem; }
       .icon { width: 1.35rem; height: 1.35rem; }
       .policy p { margin-left: 0; margin-top: .8rem; line-height: 1.56; }
     }
     @media print {
-      .bar .support, footer, .contents { display: none; }
-      .hero .wrap, .layout { display: block; padding-block: .5rem; }
+      .bar nav, footer { display: none; }
+      .hero, .policy { padding-block: .5rem; }
       .wrap { width: 100%; }
       h2 { break-after: avoid; }
       p { orphans: 3; widows: 3; }
@@ -95,124 +85,108 @@
       </svg>
       Sky Maze
     </a>
-    <a class="support" href="support.html">Support <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    <nav aria-label="Main navigation">
+      <a href="terms.html">Terms of Use <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      <a href="support.html">Support <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </nav>
   </header>
-  <main>
+  <main class="wrap">
     <div class="hero">
-      <div class="wrap">
-        <div class="hero-copy">
-          <h1>Privacy Policy</h1>
-          <p class="date">Last updated <time datetime="2026-12-20">December 20, 2026</time></p>
-          <p class="intro">This policy explains how Sky Maze handles personal information when you use our app and website. We do not sell your data or use advertising trackers.</p>
-        </div>
-      </div>
+      <h1>Privacy Policy</h1>
+      <p class="date">Last updated <time datetime="2026-12-20">December 20, 2026</time></p>
+      <p class="intro">This policy explains how Sky Maze handles personal information when you use our app and website. We do not sell your data or use advertising trackers.</p>
     </div>
-    <div class="wrap layout">
-      <nav class="contents" aria-labelledby="contents-title">
-        <h2 id="contents-title">On this page</h2>
-        <a href="#storage">Storage and iCloud sync</a>
-        <a href="#scanning-travel-confirmations">Scanning with OpenAI</a>
-        <a href="#files-and-sharing">Information you share</a>
-        <a href="#calendar">Calendar and reminders</a>
-        <a href="#locations">Maps and weather</a>
-        <a href="#purchases">Payments and service records</a>
-        <a href="#delete-trips">Deleting your data</a>
-        <a href="#privacy-requests">Your rights and choices</a>
-      </nav>
-      <article class="policy" aria-label="Sky Maze privacy policy">
-        <section id="storage">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a5 5 0 1 1 .7-10A7 7 0 0 1 20 11a3.6 3.6 0 0 1-1.5 7H18M9 15l3-3 3 3m-3-3v9"/></svg>
-            Storage and iCloud sync
-          </h2>
-          <p>Sky Maze stores trips, traveler details, notes, photos and PDFs on your iPhone for offline access. No separate account is required.</p>
-          <p><strong>iCloud sync is enabled by default</strong> when available. Your private iCloud storage includes your trip library, completed events, original files and filenames, Travel Confirmations and saved Travel Tools data. Scan drafts, pending imports and Calendar links stay on your device.</p>
-          <p>Select <strong>On this iPhone</strong> in Sky Maze Settings to stop syncing without deleting your iCloud copy. Changing Apple Accounts pauses syncing.</p>
-          <p>When syncing resumes, deletions take priority over conflicting edits. Sky Maze may retain a deletion record to prevent items from reappearing.</p>
-        </section>
+    <article class="policy" aria-label="Sky Maze privacy policy">
+      <section id="storage">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a5 5 0 1 1 .7-10A7 7 0 0 1 20 11a3.6 3.6 0 0 1-1.5 7H18M9 15l3-3 3 3m-3-3v9"/></svg>
+          Storage and iCloud sync
+        </h2>
+        <p>Sky Maze stores trips, traveler details, notes, photos and PDFs on your iPhone for offline access. No separate account is required.</p>
+        <p><strong>iCloud sync is enabled by default</strong> when available. Your private iCloud storage includes your trips, completed events, travel confirmations, original files and filenames. It can also include app data and preferences you previously saved. Scan drafts, pending imports and Calendar links stay on your device.</p>
+        <p>Select <strong>On this iPhone</strong> in Sky Maze Settings to stop syncing without deleting your iCloud copy. Changing Apple Accounts pauses syncing.</p>
+        <p>When syncing resumes, deletions take priority over conflicting edits. Sky Maze may retain a deletion record to prevent items from reappearing.</p>
+      </section>
 
-        <section id="scanning-travel-confirmations">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M2 12h20M8 8h8m-8 8h5"/></svg>
-            Scanning with OpenAI
-          </h2>
-          <p>When you tap <strong>Read confirmations</strong>, our server on <a href="https://railway.com/legal/dpa">Railway</a> sends images of your selected photos and PDF pages to OpenAI to extract booking details. You can import and search files on your iPhone without starting a scan.</p>
-          <p>Photos and PDF pages may reveal names and confirmation codes. Only scan files you have permission to share. We exclude original PDFs, filenames and image metadata.</p>
-          <p>To match a scan to an existing trip, Railway and OpenAI also receive saved booking details. These can include routes, dates, addresses and confirmation codes that do not appear in the new files.</p>
-          <p>Our server processes images and results in memory without saving them in databases or logs. Processing may continue after cancellation. Temporary files may remain on your iPhone.</p>
-          <p>We disable response storage for scans. By default, OpenAI does not train its models on API data. Its abuse monitoring logs may contain scan content for up to 30 days, or longer for legal or safety reasons. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s data controls</a>.</p>
-        </section>
+      <section id="scanning-travel-confirmations">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M2 12h20M8 8h8m-8 8h5"/></svg>
+          Scanning with OpenAI
+        </h2>
+        <p>When you use <strong>Read confirmations</strong> to scan files, our server on <a href="https://railway.com/legal/dpa">Railway</a> sends OpenAI images of your selected photos and PDF pages, along with your app language. OpenAI reads the booking details. You can import and search files on your iPhone without starting a scan.</p>
+        <p>Photos and PDF pages may reveal names and confirmation codes. Only scan files you have permission to share. We exclude original PDFs, filenames and image metadata.</p>
+        <p>To match a scan to an existing trip, Railway and OpenAI also receive saved booking details. These can include routes, dates, addresses and confirmation codes that do not appear in the new files.</p>
+        <p>Our server processes images and results in memory without saving them in databases or logs. Processing may continue after cancellation. Temporary files may remain on your iPhone.</p>
+        <p>We disable response storage for scans. By default, OpenAI does not train its models on API data. Its abuse monitoring logs may contain scan content for up to 30 days, or longer for legal or safety reasons. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s data controls</a>.</p>
+      </section>
 
-        <section id="files-and-sharing">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
-            Information you share
-          </h2>
-          <p>Sky Maze imports only the files you select and does not access your email account. If you’ve already granted photo library access, Sky Maze can identify screenshots among your selected photos. This check runs on your iPhone.</p>
-          <p>Original PDFs and pending imports may retain metadata. Sky Maze requests camera access for Travel Note photos, resizes them and removes their metadata.</p>
-          <p><strong>Shared files.</strong> Confirmations are shared in full. Selecting individual travelers does not remove other travelers’ details from files or notes.</p>
-          <p><strong>Trip links.</strong> Your iPhone encrypts the trip copy before uploading it to Railway. The link contains the decryption key. Anyone with the full link can access the copy for 30 days. A separate preview may show destinations and dates.</p>
-          <p>Access ends when the link expires. We remove the trip copy and preview from active storage during routine cleanup. Backups, cached previews and recipients’ copies may remain.</p>
-        </section>
+      <section id="files-and-sharing">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+          Information you share
+        </h2>
+        <p>Sky Maze imports only the files you select and does not access your email account. If you’ve already granted photo library access, Sky Maze can identify screenshots among your selected photos. This check runs on your iPhone.</p>
+        <p>Original PDFs and pending imports may retain metadata. Sky Maze requests camera access for Travel Note photos, resizes them and removes their metadata.</p>
+        <p><strong>Shared files.</strong> Confirmations are shared in full. Selecting individual travelers does not remove other travelers’ details from files or notes.</p>
+        <p><strong>Trip links.</strong> Your iPhone encrypts the trip copy before uploading it to Railway. The link contains the decryption key. Anyone with the full link can access the copy for 30 days. A separate preview may show destinations and dates.</p>
+        <p>Access ends when the link expires. We remove the trip copy and preview from active storage during routine cleanup. Backups, cached previews and recipients’ copies may remain.</p>
+      </section>
 
-        <section id="calendar">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5L16 13"/></svg>
-            Calendar and reminders
-          </h2>
-          <p><strong>Add to Calendar</strong> requires full Calendar access to create and update events. Your calendar provider may sync routes, locations and booking details. Events exclude Travel Notes and attachments.</p>
-          <p>If you allow notifications, booking details may appear on your Lock Screen. You can manage reminders in Sky Maze and notification previews in iPhone Settings.</p>
-        </section>
+      <section id="calendar">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5L16 13"/></svg>
+          Calendar and reminders
+        </h2>
+        <p><strong>Add to Calendar</strong> requires full Calendar access to create and update events. Your calendar provider may sync routes, locations and booking details. Events exclude Travel Notes and attachments.</p>
+        <p>If you allow notifications, booking details may appear on your Lock Screen. You can manage reminders in Sky Maze and notification previews in iPhone Settings.</p>
+      </section>
 
-        <section id="locations">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
-            Maps and weather
-          </h2>
-          <p>Sky Maze uses booking locations for maps, time zones and forecasts without accessing your iPhone’s GPS.</p>
-          <p>Place suggestions use Apple Maps or send your search text and place type through Railway to Google Places. Map links may include place names, addresses, airport details or place IDs. Sky Maze removes saved Google place IDs when you end a trip.</p>
-          <p>Apple may receive addresses or coordinates to determine time zones. For paid trips, Apple Weather may receive coordinates before you open the forecast. Cached results may remain after trip deletion.</p>
-          <p class="links"><a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a> <a href="https://policies.google.com/privacy">Google privacy policy</a> <a href="https://www.google.com/help/terms_maps/">Google Maps terms</a></p>
-        </section>
+      <section id="locations">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          Maps and weather
+        </h2>
+        <p>Sky Maze uses booking locations for maps, time zones and forecasts without accessing your iPhone’s GPS.</p>
+        <p>Place suggestions use Apple Maps or send your search text and place type through Railway to Google Places. Map links may include place names, addresses, airport details or place IDs. Sky Maze removes saved Google place IDs when you end a trip.</p>
+        <p>Apple may receive addresses or coordinates to determine time zones. For paid or shared trips, Apple Weather may receive coordinates before you open the forecast. Cached results may remain after trip deletion.</p>
+        <p class="links"><a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a> <a href="https://policies.google.com/privacy">Google privacy policy</a> <a href="https://www.google.com/help/terms_maps/">Google Maps terms</a></p>
+      </section>
 
-        <section id="purchases">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
-            Payments and service records
-          </h2>
-          <p>Apple processes one-time payments per trip. <a href="https://www.revenuecat.com/privacy">RevenueCat</a> receives account and purchase identifiers to track transactions. It also receives your device model, iOS and app versions, and language preferences. It may use your IP address to determine your country. Sky Maze does not send RevenueCat your trips, notes or files.</p>
-          <p>Our server checks Apple’s proof of purchase without storing it. To verify access to paid trips, we retain transaction and trip IDs, a hashed account ID and refund status. We do not send payment details to OpenAI.</p>
-          <p>We keep device verification records, request IDs and scan status to secure access and prevent duplicate scans. Purchase, device registration and scan status records have no automatic deletion date. Deleting a trip or the app leaves these records in place.</p>
-          <p>Hosting logs may include IP addresses, request times and request IDs. How long Railway keeps logs and backups depends on the hosting plan and backup settings. Server backups cannot restore your trip library.</p>
-          <p>Earlier test records may include image fingerprints, installation identifiers and <a href="https://www.ideracorp.com/legal/privacypolicy">Aviationstack</a> flight data.</p>
-          <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts this website and logs visitors’ IP addresses for security. We do not add analytics or tracking cookies.</p>
-        </section>
+      <section id="purchases">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
+          Payments and service records
+        </h2>
+        <p>Apple processes one-time payments per trip. <a href="https://www.revenuecat.com/privacy">RevenueCat</a> receives account and purchase identifiers to track transactions. It also receives your device model, iOS and app versions, and language preferences. It may use your IP address to determine your country. Sky Maze does not send RevenueCat your trips, notes or files.</p>
+        <p>Our server checks Apple’s proof of purchase without storing it. To verify access to paid trips, we retain transaction and trip IDs, a hashed account ID and refund status. We do not send payment details to OpenAI.</p>
+        <p>We keep device verification records, request IDs and scan status to secure access and prevent duplicate scans. Purchase, device registration and scan status records have no automatic deletion date. Deleting a trip or the app leaves these records in place.</p>
+        <p>Hosting logs may include IP addresses, request times and request IDs. How long Railway keeps logs and backups depends on the hosting plan and backup settings. Server backups cannot restore your trip library.</p>
+        <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts this website and logs visitors’ IP addresses for security. We do not add analytics or tracking cookies.</p>
+      </section>
 
-        <section id="delete-trips">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-12 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/></svg>
-            Deleting your data
-          </h2>
-          <p><strong>End trip</strong> moves a trip to <strong>Previous Trips</strong>. Deleting it there removes the trip and its attachments across synced devices.</p>
-          <p>Files saved separately in <strong>Travel Confirmations</strong> must be deleted from that collection.</p>
-          <p>Uninstalling Sky Maze removes local app data. iCloud copies, backups, shared files, Calendar events and provider records may remain. You can manage iCloud and backups in iPhone Settings.</p>
-        </section>
+      <section id="delete-trips">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-12 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/></svg>
+          Deleting your data
+        </h2>
+        <p><strong>End trip</strong> moves a trip to <strong>Previous trips</strong>. Deleting it there removes the trip and its attachments across synced devices.</p>
+        <p>Files saved separately in <strong>Travel confirmations</strong> must be deleted from that collection.</p>
+        <p>Uninstalling Sky Maze removes local app data. iCloud copies, backups, shared files, Calendar events and provider records may remain. You can manage iCloud and backups in iPhone Settings.</p>
+      </section>
 
-        <section id="privacy-requests" class="contact">
-          <h2>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
-            Your rights and choices
-          </h2>
-          <p>Providers that receive your personal information must protect it at least as carefully as this policy and <a href="https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage">Apple’s App Review Guidelines</a> require.</p>
-          <p>You can manage Sky Maze’s permissions for Photos, Camera, Calendar and notifications in iPhone Settings. Where processing relies on your consent, you can withdraw it at any time by contacting us. This applies to future processing.</p>
-          <p>Email <a href="mailto:skymaze.support@gmail.com">skymaze.support@gmail.com</a> to ask a question or request access, correction, deletion or limits on how we use your information. Your rights depend on where you live. We may verify your identity and use the details you provide to respond or meet legal obligations.</p>
-        </section>
-      </article>
-    </div>
+      <section id="privacy-requests" class="contact">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+          Your rights and choices
+        </h2>
+        <p>Providers that receive your personal information must protect it at least as carefully as this policy and <a href="https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage">Apple’s App Review Guidelines</a> require.</p>
+        <p>You can manage Sky Maze’s permissions for Photos, Camera, Calendar and notifications in iPhone Settings. Where processing relies on your consent, you can withdraw it at any time by contacting us. This applies to future processing.</p>
+        <p>Email <a href="mailto:skymaze.support@gmail.com">skymaze.support@gmail.com</a> to ask a question or request access, correction, deletion or limits on how we use your information. Your rights depend on where you live. We may verify your identity and use the details you provide to respond or meet legal obligations.</p>
+      </section>
+    </article>
   </main>
   <footer><div class="wrap">
     <span>© 2026 Sky Maze</span>
-    <a href="terms.html">Terms of Use</a>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div></footer>
 </body>
